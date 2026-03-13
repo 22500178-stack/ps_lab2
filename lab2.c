@@ -210,15 +210,45 @@ int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
 }
 
 void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
-    
+//commit#3 내 수강신청 목록&총학점 출력하기
+    int total = 0;
 
-	
+    for (int i=0; i<msize; i++){
+        for (int j=0; j<csize; j++){
+            if (my[i]==c[j]->code) {
+                printf("[%d] %c [credit %d - %s]\n", c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                total += c[j]->unit ;
+                break;
+            }  
+        }
+    }
+    printf("All : %d credits\n", total);
 
 }
 
 void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
+    FILE* file;
+    int total = 0; //total 학점
+    int credit1=0; //grade
+    int credit2=0; //P/F
+    int number=0; //과목에게 번호 부여
 
+    file = fopen("my_classes.txt","w");
+    if (file==NULL)return;
 
+    for (int i=0; i<msize; i++){
+        for (int j=0; j<csize; j++){
+            if (my[i]==c[j]->code){
+                fprintf(file, "%d. [%d] %c [credit %d - %s]", number+1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                total += c[j]->unit;
+                
+                //grade or P/F
+                if (c[j]->grading == 1) credit1 += c[j]->unit; 
+                else if (c[j]->grading ==2) credit2 += c[j]->unit;
 
-	
+                number++;
+                break;
+            }
+        }
+    }
 }
