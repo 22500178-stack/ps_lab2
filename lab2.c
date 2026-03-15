@@ -136,6 +136,24 @@ int addNewClass(struct st_class* c[], int csize){
 
 	struct st_class* p = (struct st_class*)malloc(sizeof(struct st_class));
 
+	int joongbok;
+
+	while(1){
+		joongbok = 0;
+		printf(">> code number > ");
+		scanf("%d", &(p->code));
+
+		for(int i = 0; i < csize; i++){
+			if(c[i]->code == p->code){
+				joongbok = 1;
+				break;
+			}
+		}
+
+		if(joongbok == 0) break;
+		printf("> Duplicated code. Try again.\n");
+	}
+
 	printf(">> code number > ");
 	scanf("%d", &(p->code));
 	printf(">> class name > ");
@@ -177,7 +195,6 @@ void editClass(struct st_class* c[], int csize){
 
 int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
     int code;
-    int csize;
     int i;
     int exist = 0;
     int joongbok = 0;
@@ -216,7 +233,7 @@ void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
     for (int i=0; i<msize; i++){
         for (int j=0; j<csize; j++){
             if (my[i]==c[j]->code) {
-                printf("[%d] %c [credit %d - %s]\n", c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                printf("[%d] %s [credit %d - %s]\n", c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
                 total += c[j]->unit ;
                 break;
             }  
@@ -240,7 +257,7 @@ void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
     for (int i=0; i<msize; i++){
         for (int j=0; j<csize; j++){
             if (my[i]==c[j]->code){
-                fprintf(file, "%d. [%d] %c [credit %d - %s]\n", number+1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
+                fprintf(file, "%d. [%d] %s [credit %d - %s]\n", number+1, c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);
                 total += c[j]->unit;
                 
                 //grade or P/F

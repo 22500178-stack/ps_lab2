@@ -1,5 +1,0 @@
-banana
-C1
-C2
-C3
->>>>>>> parent of ef91c60 (C2)
